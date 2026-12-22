@@ -1,0 +1,285 @@
+{
+ "_catatan": "Pemetaan kotak flowchart ke halaman viewer. Kotak baru di .mmd wajib dimasukkan ke salah satu halaman; generator berhenti bila ada yang belum. \"bersama\" = kotak yang digambar ulang di setiap halaman yang memakainya.",
+ "halaman": [
+  {
+   "v": "ringkas",
+   "judul": "0 Ringkasan",
+   "kotak": []
+  },
+  {
+   "v": "login",
+   "judul": "1 Login, menu & Admin",
+   "kotak": [
+    "START",
+    "OPEN",
+    "S_REMEMBER",
+    "LOGIN",
+    "LOGIN_ACT",
+    "FORGOT",
+    "AUTH",
+    "AUTH_ERR",
+    "CHANGE_PW",
+    "ROLE_PICK",
+    "ROLE",
+    "FINISH",
+    "S_RESET",
+    "FORGOT_CODE",
+    "S_LOCKED",
+    "S_LOCK_MSG",
+    "S_FAIL_COUNT",
+    "S_LOCK",
+    "S_FIRST",
+    "S_MULTI",
+    "S_SAVE_USERS",
+    "S_TEST",
+    "M_DASH",
+    "M_MENU",
+    "D_DASH",
+    "D_MENU",
+    "D_LIST",
+    "P_DASH",
+    "P_MENU",
+    "A_DASH",
+    "A_MENU",
+    "A_USERS",
+    "A_USERS_ACT",
+    "A_USER_FORM",
+    "A_USERS_CONF",
+    "A_MONITOR",
+    "A_SWITCH",
+    "FORGOT_ACT",
+    "S_HELP",
+    "S_CODE_OK",
+    "S_CODE_ERR",
+    "RESET_PW"
+   ]
+  },
+  {
+   "v": "bidang",
+   "judul": "2 Mahasiswa pilih bidang",
+   "kotak": [
+    "S_PERIODE",
+    "S_PERIODE_TUTUP",
+    "S_HAS_BIDANG",
+    "S_HAS_MSG",
+    "S_ANY_QUOTA",
+    "S_ALL_FULL",
+    "S_BIDANG",
+    "S_BIDANG_FULL",
+    "S_BIDANG_SAVE",
+    "M_BIDANG",
+    "M_BIDANG_CONF"
+   ]
+  },
+  {
+   "v": "p1",
+   "judul": "3 Prodi tetapkan P1",
+   "kotak": [
+    "P_QUEUE_P1",
+    "P_QP1_ACT",
+    "P_P1",
+    "P_P1_CONF",
+    "S_DOSEN_AVAIL",
+    "S_DOSEN_FULL",
+    "S_P1_QUOTA",
+    "S_P1_SAVE"
+   ]
+  },
+  {
+   "v": "ajukan",
+   "judul": "4 Mahasiswa ajukan judul",
+   "kotak": [
+    "S_CAN_SUBMIT",
+    "S_PERIODE_JUDUL",
+    "S_CANNOT_MSG",
+    "S_JACCARD",
+    "S_JLIMIT",
+    "S_SAVE_DRAFT",
+    "S_SUBMIT",
+    "M_FORM",
+    "M_ACT",
+    "M_WARN",
+    "M_NO_WARN",
+    "M_CONFIRM"
+   ]
+  },
+  {
+   "v": "dosen",
+   "judul": "5 P1 ACC judul",
+   "kotak": [
+    "D_QUEUE",
+    "D_QUEUE_ACT",
+    "D_REVIEW",
+    "D_DEC",
+    "D_NOTE",
+    "D_CONF_REV",
+    "D_ACC_FORM",
+    "D_CONF_ACC",
+    "S_REV",
+    "S_P1_ACC",
+    "S_ALREADY_APP",
+    "S_TO_FINAL",
+    "S_TO_PLOT"
+   ]
+  },
+  {
+   "v": "final",
+   "judul": "6 Prodi ACC judul",
+   "kotak": [
+    "P_QUEUE_FINAL",
+    "P_QFINAL_ACT",
+    "P_FINAL",
+    "P_FINAL_DEC",
+    "P_FNOTE",
+    "P_FCONF_REV",
+    "P_REASON",
+    "P_FCONF_REJ",
+    "P_FCONF_ACC",
+    "S_PREV",
+    "S_REJECT",
+    "S_APPROVE"
+   ]
+  },
+  {
+   "v": "plot",
+   "judul": "7 Prodi tetapkan P2, ACC plotting & SK",
+   "kotak": [
+    "S_DOSEN2_AVAIL",
+    "S_DOSEN2_FULL",
+    "S_FIX_QUOTA",
+    "S_FIX",
+    "S_P2_OK",
+    "S_P2_ERR",
+    "S_PLOT_OK",
+    "S_PDF",
+    "P_QUEUE_PLOT",
+    "P_QPLOT_ACT",
+    "P_PLOT",
+    "P_PLOT_DEC",
+    "P_FIX",
+    "P_CONF_PLOT",
+    "P_SK",
+    "P_SK_DEC"
+   ]
+  },
+  {
+   "v": "status",
+   "judul": "8 Mahasiswa status & revisi",
+   "kotak": [
+    "M_STATUS",
+    "M_STATE",
+    "M_PENDING",
+    "M_REVISE",
+    "M_REV_CONF",
+    "M_REASON",
+    "M_PROGRESS",
+    "M_DOWNLOAD",
+    "S_REV_SAVE"
+   ]
+  },
+  {
+   "v": "ubah",
+   "judul": "9 Perubahan judul",
+   "kotak": [
+    "D_CHANGE_LIST",
+    "D_CHANGE",
+    "D_CH_ACT",
+    "D_CHANGE_CONF",
+    "S_CH_JACCARD",
+    "S_CHANGE",
+    "S_CHANGE_REJ",
+    "S_SK_EXISTS",
+    "S_SK_NEW",
+    "S_TITLE_UPDATE",
+    "P_QUEUE_CHANGE",
+    "P_QCHANGE_ACT",
+    "P_CHANGE",
+    "P_CHANGE_DEC",
+    "P_CHANGE_NOTE",
+    "P_CONF_CREJ",
+    "P_CHANGE_CONF"
+   ]
+  },
+  {
+   "v": "master",
+   "judul": "10 Prodi: data bidang, kuota & arsip",
+   "kotak": [
+    "P_MASTER",
+    "P_MASTER_CONF",
+    "P_ARCHIVE",
+    "P_ARCH_ACT",
+    "S_PKUOTA_OK",
+    "S_PKUOTA_ERR",
+    "S_SAVE_MASTER",
+    "S_ARCH_DUP",
+    "S_ARCH_DUP_MSG",
+    "S_SAVE_ARCH"
+   ]
+  },
+  {
+   "v": "admbidang",
+   "judul": "11 Admin: prodi, bidang & kuota",
+   "kotak": [
+    "A_PRODI",
+    "A_BIDANG_LIST",
+    "A_BIDANG_ACT",
+    "A_BIDANG_FORM",
+    "A_FORM_ACT",
+    "A_DEL_CONF",
+    "S_BIDANG_VALID",
+    "S_BIDANG_ERR",
+    "S_SAVE_BIDANG",
+    "S_BIDANG_USED",
+    "S_BIDANG_USED_MSG",
+    "S_DEL_BIDANG"
+   ]
+  },
+  {
+   "v": "admimpor",
+   "judul": "12 Admin: impor Excel",
+   "kotak": [
+    "A_IMP_TYPE",
+    "A_IMP_MENU",
+    "A_IMP_FILE",
+    "A_IMP_PREVIEW",
+    "A_IMP_ACT",
+    "A_IMP_CONF",
+    "A_IMP_RESULT",
+    "S_TEMPLATE",
+    "S_IMP_FORMAT",
+    "S_IMP_FORMAT_ERR",
+    "S_IMP_CHECK",
+    "S_IMP_ANY",
+    "S_IMP_NONE",
+    "S_IMP_SAVE"
+   ]
+  },
+  {
+   "v": "inactive",
+   "judul": "13 Prodi: pengajuan tidak aktif",
+   "kotak": [
+    "P_INACTIVE",
+    "P_INACT_ACT",
+    "P_RELEASE_CONF",
+    "S_REMIND",
+    "S_RELEASE"
+   ]
+  },
+  {
+   "v": "admdosen",
+   "judul": "14 Admin: dosen & kuota bimbingan",
+   "kotak": [
+    "A_DOSEN_LIST",
+    "A_DOSEN_ACT",
+    "A_DOSEN_FORM",
+    "A_DOSEN_FORM_ACT",
+    "S_DOSEN_VALID",
+    "S_DOSEN_ERR",
+    "S_SAVE_DOSEN"
+   ]
+  }
+ ],
+ "bersama": [
+  "DB_TITLES"
+ ]
+}

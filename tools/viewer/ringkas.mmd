@@ -1,0 +1,27 @@
+%% Tab "0 Ringkasan" di viewer: penyederhanaan alur utama, bukan pengganti flowchart lengkap.
+%% Ubah bila alur utama di flowchart-revisi-observasi.mmd berubah. classDef ditambahkan otomatis oleh buat.js.
+flowchart TB
+    R1(["Mahasiswa login"]) --> R2["Mahasiswa pilih bidang saat periode dibuka (kuota bidang, wajib yakin, tidak bisa dibatalkan)"]
+    R2 --> R3["Prodi tetapkan Pembimbing 1 dari dosen bidang itu"]
+    R3 --> R4["Mahasiswa diskusi judul dengan P1, lalu isi judul + draf proposal (opsional)"]
+    R4 --> R5{"Cek kemiripan Jaccard?"}
+    R5 -->|"Ya"| R6["Skor ≥ ambang → peringatan saja"] --> R7["Kirim judul"]
+    R5 -->|"Lewati"| R7
+    R7 --> R8{"P1: checklist + catatan, ACC judul?"}
+    R8 -->|"Minta revisi"| R9["Mahasiswa revisi (ID sama)"] --> R8
+    R8 -->|"ACC"| R13{"Prodi: judul sesuai scope bidang?"}
+    R13 -->|"Perlu revisi"| R9
+    R13 -->|"Tolak"| R14(["Ditolak, kuota bidang dan P1 dikembalikan, boleh mulai lagi"])
+    R13 -->|"ACC"| R15["Judul disetujui"] --> R10["Prodi tetapkan Pembimbing 2"]
+    R10 --> R11{"Prodi: plotting P1 & P2 sesuai bidang?"}
+    R11 -->|"Tidak"| R12["Prodi ganti dosen yang keliru"] --> R11
+    R11 -->|"Ya, ACC plotting"| R16["Prodi terbitkan PDF SK simulasi v1"] --> R17(["Mahasiswa unduh SK"])
+    R16 -.->|"bila judul perlu diubah"| R18["Dosen usulkan perubahan judul (satu bidang)"] --> R19{"Prodi setujui perubahan?"}
+    R19 -->|"Tidak"| R20(["Judul dan SK lama tetap"])
+    R19 -->|"Ya"| R21["SK versi baru, nomor tetap, versi lama tersimpan"] --> R17
+    class R1,R14,R17,R20 start
+    class R2,R4,R9 student
+    class R3,R10,R12,R16 kaprodi
+    class R5,R8,R13,R11,R19 decision
+    class R6,R7,R15,R21 system
+    class R18 dosen

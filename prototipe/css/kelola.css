@@ -1,0 +1,52 @@
+/* Layar kelola Admin: bar saring (cari + pilihan), kartu akun 3 kolom, kotak bantuan kata sandi,
+   daftar pilihan menurun (jenis impor), dan form dua kolom. Warna hanya dari css/tokens.css. */
+
+/* Bar saring */
+.filterbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); flex: 1; min-width: 0; margin-bottom: var(--s4); }
+.fb-search { position: relative; flex: 1 1 260px; display: flex; align-items: center; }
+.fb-search .ic { position: absolute; left: 12px; color: var(--muted); pointer-events: none; }
+.fb-search input { width: 100%; padding-left: 40px; }
+.filterbar select { width: auto; flex: 0 1 180px; }
+.fb-count { margin: 0; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.list-head { display: flex; align-items: flex-start; gap: var(--s3); margin-bottom: var(--s4); } .list-head .filterbar { margin-bottom: 0; }
+.list-head > .btn { margin: 0; flex: none; }
+
+/* Kartu akun */
+.acc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); margin-bottom: var(--s4); }
+.acc-card { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s4); border-radius: var(--r-md); background: var(--card); border: 1px solid rgba(255, 255, 255, .9); box-shadow: var(--sh-1); }
+.acc-card[hidden] { display: none; }
+.acc-card.off { opacity: .72; }
+.acc-top { display: flex; align-items: center; gap: var(--s3); } .acc-top > div { flex: 1; min-width: 0; }
+.acc-top b { display: block; font-size: 14.5px; color: var(--ink); overflow-wrap: anywhere; } .acc-top small { font-size: 12.5px; color: var(--muted); }
+.acc-mail { margin: 0; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
+.acc-roles { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.acc-act { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: auto; padding-top: var(--s3); border-top: 1px solid var(--line); }
+.acc-act .btn { margin: 0; }
+.tag.muted { background: var(--sunken); color: var(--muted); }
+
+/* Kotak bantuan kata sandi */
+.help-card h3 { display: flex; align-items: center; gap: var(--s2); }
+.help-card .feed .row { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--s2); flex: none; }
+.help-card .feed .row .btn { margin: 0; }
+
+/* Daftar pilihan menurun */
+.lead { margin: 0 0 var(--s4); color: var(--ink-2); }
+.pick-list { display: grid; gap: var(--s3); max-width: 720px; }
+.pick-row { display: flex; align-items: center; gap: var(--s4); width: 100%; padding: var(--s4); text-align: left; border-radius: var(--r-md); background: var(--card);
+  border: 1px solid var(--line); box-shadow: var(--sh-1); cursor: pointer; font: inherit; color: var(--ink); transition: transform var(--t2), box-shadow var(--t2), border-color var(--t2); }
+.pick-row:hover { transform: translateY(-1px); border-color: var(--teal-300); box-shadow: var(--sh-2); }
+.pick-row > span:nth-child(2) { flex: 1; min-width: 0; } .pick-row b { display: block; font-size: 15px; } .pick-row small { font-size: 12.5px; color: var(--muted); }
+.pick-row > .ic:last-child { flex: none; color: var(--muted); transform: rotate(180deg); }
+
+/* Form dua kolom */
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); margin-bottom: var(--s4); } .form-grid > .field { margin-bottom: 0; }
+
+@media (max-width: 1100px) { .acc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .acc-grid, .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .list-head { flex-direction: column-reverse; align-items: stretch; } .list-head > .btn { width: 100%; justify-content: center; }
+  .filterbar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fb-search { grid-column: 1 / -1; } .filterbar select { width: 100%; min-width: 0; } .fb-count { align-self: center; }
+  .help-card .feed li { flex-wrap: wrap; } .help-card .feed .row { width: 100%; } .help-card .feed .row .btn { flex: 1; justify-content: center; }
+  .pick-row { gap: var(--s3); padding: var(--s3); }
+}

@@ -1,0 +1,322 @@
+%% Flowchart revisi hasil observasi dosen 17 Des 2026.
+%% Revisi 21 Des 2026: mahasiswa tidak bisa membatalkan bidang (wajib yakin saat memilih); ada periode pengajuan per prodi;
+%%   ACC P1 wajib checklist pemeriksaan + catatan; prodi melihat rekap respons dosen.
+%%   Pesan dan status aktif = fitur pendukung di luar alur keputusan (seperti Pengaturan dan Bantuan).
+%% Revisi 21 Des 2026 (2): lupa kata sandi pakai kode verifikasi 6 digit (kirim ulang, hubungi admin);
+%%   Kelola akun menampilkan semua akun dalam kartu dengan aksi per akun dan daftar akun yang butuh bantuan kata sandi.
+%% Revisi 21 Des 2026 (3): Ingat saya 30 hari; aplikasi dibuka langsung ke dashboard bila sesi tersimpan masih berlaku.
+%% Peran: Mahasiswa (M_), Dosen Pembimbing (D_), Prodi (P_), Admin super user (A_), Sistem (S_).
+%% Garis putus-putus = data masuk antrean / notifikasi ke peran lain (bukan pindah layar).
+flowchart TB
+    START(["MULAI"]) --> OPEN["Buka aplikasi Android"] --> S_REMEMBER{"Ada sesi Ingat saya yang masih berlaku: maks 30 hari, akun aktif, kata sandi tidak berubah?"}
+    S_REMEMBER -->|"Ya"| ROLE
+    S_REMEMBER -->|"Tidak"| LOGIN["Halaman login: akun, kata sandi, centang Ingat saya 30 hari"]
+    LOGIN --> LOGIN_ACT{"Pilih tindakan"}
+    LOGIN_ACT -->|"Lupa kata sandi"| FORGOT["Masukkan email kampus atau email pribadi yang sudah diverifikasi"] --> S_RESET["Kirim kode verifikasi 6 digit ke email itu, berlaku 10 menit; permintaan tercatat untuk admin"] --> FORGOT_CODE["Masukkan kode verifikasi dari email"]
+    FORGOT_CODE --> FORGOT_ACT{"Pilih tindakan"}
+    FORGOT_ACT -->|"Kirim ulang kode"| S_RESET
+    FORGOT_ACT -->|"Hubungi admin"| S_HELP["Kirim permintaan bantuan; admin melihatnya di Kelola akun"] --> LOGIN
+    FORGOT_ACT -->|"Verifikasi"| S_CODE_OK{"Kode benar dan belum kedaluwarsa?"}
+    S_CODE_OK -->|"Tidak"| S_CODE_ERR["Tampilkan: kode salah atau kedaluwarsa"] --> FORGOT_CODE
+    S_CODE_OK -->|"Ya"| RESET_PW["Buat kata sandi baru"] --> LOGIN
+    LOGIN_ACT -->|"Masuk"| S_LOCKED{"Akun sedang terkunci sementara?"}
+    S_LOCKED -->|"Ya"| S_LOCK_MSG["Tampilkan: coba lagi setelah masa kunci selesai"] --> LOGIN
+    S_LOCKED -->|"Tidak"| AUTH{"Akun valid dan aktif?"}
+    AUTH -->|"Tidak"| S_FAIL_COUNT{"Sudah gagal 5 kali berturut-turut?"}
+    S_FAIL_COUNT -->|"Ya"| S_LOCK["Kunci login akun 15 menit"] --> LOGIN
+    S_FAIL_COUNT -->|"Tidak"| AUTH_ERR["Tampilkan pesan login gagal"] --> LOGIN
+    AUTH -->|"Ya"| S_FIRST{"Login pertama atau kata sandi dari admin?"}
+    S_FIRST -->|"Ya"| CHANGE_PW["Wajib membuat kata sandi baru"] --> S_MULTI
+    S_FIRST -->|"Tidak"| S_MULTI{"Akun punya lebih dari satu peran?"}
+    S_MULTI -->|"Ya"| ROLE_PICK["Pilih peran untuk sesi ini"] --> ROLE
+    S_MULTI -->|"Tidak"| ROLE{"Peran sesi?"}
+    ROLE -->|"Mahasiswa"| M_DASH["Dashboard Mahasiswa"]
+    ROLE -->|"Dosen Pembimbing"| D_DASH["Dashboard Dosen Pembimbing"]
+    ROLE -->|"Prodi"| P_DASH["Dashboard Prodi: antrean, kuota, periode, rekap respons dosen"]
+    ROLE -->|"Admin"| A_DASH["Dashboard Admin (super user)"]
+
+    %% ===== MAHASISWA: PILIH BIDANG =====
+    M_DASH --> M_MENU{"Pilih menu"}
+    M_MENU -->|"Pilih bidang"| S_PERIODE{"Periode pengajuan prodi sedang dibuka?"}
+    S_PERIODE -->|"Tidak"| S_PERIODE_TUTUP["Tampilkan: periode pengajuan ditutup beserta jadwal periode"] --> M_DASH
+    S_PERIODE -->|"Ya"| S_HAS_BIDANG{"Sudah punya bidang atau pengajuan aktif?"}
+    S_HAS_BIDANG -->|"Ya"| S_HAS_MSG["Tampilkan: pantau status yang sudah ada"] --> M_DASH
+    S_HAS_BIDANG -->|"Tidak"| S_ANY_QUOTA{"Masih ada bidang di prodi ini yang kuotanya tersedia?"}
+    S_ANY_QUOTA -->|"Tidak"| S_ALL_FULL["Tampilkan: semua bidang penuh, tunggu prodi menambah kuota; mahasiswa masuk daftar tunggu"] --> M_DASH
+    S_ANY_QUOTA -->|"Ya"| M_BIDANG["Baca deskripsi tiap bidang lalu pilih satu; bidang yang kuotanya penuh tidak bisa dipilih"]
+    M_BIDANG --> M_BIDANG_CONF{"Yakin bidang ini sesuai? Centang pernyataan: bidang tidak bisa dibatalkan setelah dipilih"}
+    M_BIDANG_CONF -->|"Batal"| M_DASH
+    M_BIDANG_CONF -->|"Ya"| S_BIDANG{"Kuota bidang masih tersedia?"}
+    S_BIDANG -->|"Tidak"| S_BIDANG_FULL["Tampilkan: kuota bidang ini baru saja penuh, pilih bidang lain"] --> S_ANY_QUOTA
+    S_BIDANG -->|"Ya"| S_BIDANG_SAVE["Bidang tercatat, kuota bidang dipesan; status Menunggu plotting P1"] --> M_STATUS
+
+    %% ===== MAHASISWA: AJUKAN JUDUL =====
+    M_MENU -->|"Ajukan judul"| S_CAN_SUBMIT{"P1 sudah ditetapkan dan belum ada judul aktif?"}
+    S_CAN_SUBMIT -->|"Tidak"| S_CANNOT_MSG["Tampilkan syarat: pilih bidang dan tunggu prodi menetapkan P1"] --> M_DASH
+    S_CAN_SUBMIT -->|"Ya"| S_PERIODE_JUDUL{"Periode pengajuan prodi sedang dibuka?"}
+    S_PERIODE_JUDUL -->|"Tidak"| S_PERIODE_TUTUP
+    S_PERIODE_JUDUL -->|"Ya"| M_FORM["Isi judul hasil diskusi dengan P1 dan deskripsi; unggah draf proposal (opsional)"]
+    M_FORM --> M_ACT{"Pilih tindakan"}
+    M_ACT -->|"Cek kemiripan"| S_JACCARD["Hitung Jaccard terhadap judul di prodi mahasiswa sendiri: arsip lama, sedang diproses, disetujui"]
+    S_JACCARD --> S_JLIMIT{"Skor mencapai ambang?"}
+    S_JLIMIT -->|"Ya"| M_WARN["Tampilkan peringatan kemiripan, bukan penolakan"] --> M_ACT
+    S_JLIMIT -->|"Tidak"| M_NO_WARN["Tampilkan skor dan judul pembanding"] --> M_ACT
+    M_ACT -->|"Simpan draf"| S_SAVE_DRAFT["Simpan draf"] --> M_DASH
+    M_ACT -->|"Batal"| M_DASH
+    M_ACT -->|"Kirim"| M_CONFIRM{"Yakin kirim pengajuan?"}
+    M_CONFIRM -->|"Tidak"| M_ACT
+    M_CONFIRM -->|"Ya"| S_SUBMIT["Simpan judul: Menunggu ACC P1"] --> M_STATUS
+
+    %% ===== MAHASISWA: STATUS DAN REVISI =====
+    M_MENU -->|"Pantau status"| M_STATUS["Lihat status, P1, P2, riwayat, dan notifikasi"]
+    M_STATUS --> M_STATE{"Status pengajuan?"}
+    M_STATE -->|"Belum pilih bidang atau masih draf"| M_DASH
+    M_STATE -->|"Menunggu plotting atau ACC"| M_PENDING["Lihat tahap yang sedang ditunggu"] --> M_DASH
+    M_STATE -->|"Perlu revisi"| M_REVISE["Perbaiki judul sesuai catatan"]
+    M_REVISE --> M_REV_CONF{"Kirim revisi?"}
+    M_REV_CONF -->|"Batal"| M_DASH
+    M_REV_CONF -->|"Ya"| S_REV_SAVE["Simpan versi revisi pada ID sama; menunggu ACC P1 lagi"] --> M_STATUS
+    M_STATE -->|"Ditolak atau dibatalkan"| M_REASON["Lihat alasan; boleh memilih bidang dan mengajukan lagi"] --> M_DASH
+    M_STATE -->|"Judul disetujui, SK diproses"| M_PROGRESS["Lihat judul, P1, P2, dan proses SK"] --> M_DASH
+    M_STATE -->|"SK terbit"| M_DOWNLOAD["Lihat dan unduh PDF SK, termasuk versi lama"] --> M_DASH
+    M_MENU -->|"Keluar"| FINISH(["SELESAI SESI"])
+
+    %% ===== DOSEN PEMBIMBING (P1): ACC JUDUL =====
+    D_DASH --> D_MENU{"Pilih menu"}
+    D_MENU -->|"Judul masuk (sebagai P1)"| D_QUEUE["Daftar judul yang menunggu ACC saya"]
+    D_QUEUE --> D_QUEUE_ACT{"Pilih pengajuan?"}
+    D_QUEUE_ACT -->|"Kembali"| D_DASH
+    D_QUEUE_ACT -->|"Buka"| D_REVIEW["Periksa judul, deskripsi, draf, dan hasil Jaccard"]
+    D_REVIEW --> D_DEC{"Keputusan P1?"}
+    D_DEC -->|"Kembali"| D_QUEUE
+    D_DEC -->|"Minta revisi"| D_NOTE["Tulis catatan revisi"]
+    D_NOTE --> D_CONF_REV{"Yakin minta revisi?"}
+    D_CONF_REV -->|"Tidak"| D_REVIEW
+    D_CONF_REV -->|"Ya"| S_REV["Status: Perlu revisi dari P1, catatan tersimpan"] --> D_QUEUE
+    D_DEC -->|"Setujui judul"| D_ACC_FORM["Centang semua poin checklist pemeriksaan dan tulis catatan untuk mahasiswa"] --> D_CONF_ACC{"Yakin setujui judul?"}
+    D_CONF_ACC -->|"Tidak"| D_REVIEW
+    D_CONF_ACC -->|"Ya"| S_P1_ACC["Catat ACC judul dan catatan P1; catat lama respons untuk rekap prodi"] --> S_ALREADY_APP{"Judul sudah disetujui prodi dan tidak berubah sejak itu?"}
+    S_ALREADY_APP -->|"Tidak"| S_TO_FINAL["Status: menunggu ACC judul prodi"] --> D_QUEUE
+    S_ALREADY_APP -->|"Ya, P1 pengganti"| S_TO_PLOT["Status: menunggu plotting P2"] --> D_QUEUE
+    D_MENU -->|"Mahasiswa bimbingan"| D_LIST["Lihat mahasiswa bimbingan sebagai P1 atau P2"] --> D_DASH
+    D_MENU -->|"Ganti peran"| ROLE_PICK
+
+    %% ===== DOSEN PEMBIMBING: USUL PERUBAHAN JUDUL =====
+    D_MENU -->|"Usul perubahan judul"| D_CHANGE_LIST["Pilih mahasiswa bimbingan yang judulnya sudah disetujui prodi"]
+    D_CHANGE_LIST --> D_CHANGE["Tulis judul baru dan alasan; tetap satu bidang"]
+    D_CHANGE --> D_CH_ACT{"Pilih tindakan"}
+    D_CH_ACT -->|"Batal"| D_DASH
+    D_CH_ACT -->|"Cek kemiripan"| S_CH_JACCARD["Hitung Jaccard judul baru terhadap judul prodi yang sama; tampilkan skor"] --> D_CH_ACT
+    D_CH_ACT -->|"Kirim"| D_CHANGE_CONF{"Kirim usulan ke prodi?"}
+    D_CHANGE_CONF -->|"Tidak"| D_CH_ACT
+    D_CHANGE_CONF -->|"Ya"| S_CHANGE["Status: Perubahan judul menunggu prodi"] --> D_DASH
+    D_MENU -->|"Keluar"| FINISH
+
+    %% ===== PRODI: TETAPKAN P1 =====
+    P_DASH --> P_MENU{"Pilih menu"}
+    P_MENU -->|"Plotting P1"| P_QUEUE_P1["Daftar mahasiswa yang sudah memilih bidang"]
+    P_QUEUE_P1 --> P_QP1_ACT{"Pilih mahasiswa?"}
+    P_QP1_ACT -->|"Kembali"| P_DASH
+    P_QP1_ACT -->|"Buka"| S_DOSEN_AVAIL{"Ada dosen bidang ini yang kuota bimbingannya tersedia?"}
+    S_DOSEN_AVAIL -->|"Tidak"| S_DOSEN_FULL["Tampilkan: semua dosen bidang penuh; tambah kuota dosen atau dosen bidang"] --> P_QUEUE_P1
+    S_DOSEN_AVAIL -->|"Ya"| P_P1["Pilih dosen bidang itu sebagai Pembimbing 1"]
+    P_P1 --> P_P1_CONF{"Yakin tetapkan P1?"}
+    P_P1_CONF -->|"Tidak"| P_QUEUE_P1
+    P_P1_CONF -->|"Ya"| S_P1_QUOTA{"Kuota dosen ini masih tersedia?"}
+    S_P1_QUOTA -->|"Tidak"| P_P1
+    S_P1_QUOTA -->|"Ya"| S_P1_SAVE["P1 ditetapkan, kuota P1 dipesan"] --> P_QUEUE_P1
+
+    %% ===== PRODI: ACC JUDUL AKHIR =====
+    P_MENU -->|"ACC judul"| P_QUEUE_FINAL["Daftar judul yang sudah di-ACC P1"]
+    P_QUEUE_FINAL --> P_QFINAL_ACT{"Pilih pengajuan?"}
+    P_QFINAL_ACT -->|"Kembali"| P_DASH
+    P_QFINAL_ACT -->|"Buka"| P_FINAL["Periksa kesesuaian judul dengan scope bidang dan hasil Jaccard"]
+    P_FINAL --> P_FINAL_DEC{"Keputusan prodi?"}
+    P_FINAL_DEC -->|"Kembali"| P_QUEUE_FINAL
+    P_FINAL_DEC -->|"Perlu revisi"| P_FNOTE["Tulis catatan revisi"]
+    P_FNOTE --> P_FCONF_REV{"Yakin minta revisi?"}
+    P_FCONF_REV -->|"Tidak"| P_FINAL
+    P_FCONF_REV -->|"Ya"| S_PREV["Status: Perlu revisi dari prodi"] --> P_QUEUE_FINAL
+    P_FINAL_DEC -->|"Tolak, di luar scope"| P_REASON["Tulis alasan penolakan"]
+    P_REASON --> P_FCONF_REJ{"Yakin tolak judul?"}
+    P_FCONF_REJ -->|"Tidak"| P_FINAL
+    P_FCONF_REJ -->|"Ya"| S_REJECT["Status: Ditolak; kuota bidang dan P1 dikembalikan"] --> P_QUEUE_FINAL
+    P_FINAL_DEC -->|"ACC judul"| P_FCONF_ACC{"Yakin ACC judul?"}
+    P_FCONF_ACC -->|"Tidak"| P_FINAL
+    P_FCONF_ACC -->|"Ya"| S_APPROVE["Status: Judul disetujui; menunggu prodi menetapkan P2"] --> S_DOSEN2_AVAIL
+
+    %% ===== PRODI: TETAPKAN P2 DAN ACC PLOTTING (setelah judul disetujui) =====
+    P_MENU -->|"Plotting P2"| P_QUEUE_PLOT["Daftar judul disetujui yang belum ditetapkan P2"]
+    P_QUEUE_PLOT --> P_QPLOT_ACT{"Pilih pengajuan?"}
+    P_QPLOT_ACT -->|"Kembali"| P_DASH
+    P_QPLOT_ACT -->|"Buka"| S_DOSEN2_AVAIL{"Ada dosen bidang ini selain P1 yang kuota bimbingannya tersedia?"}
+    S_DOSEN2_AVAIL -->|"Tidak"| S_DOSEN2_FULL["Tampilkan: tidak ada calon P2 yang tersedia; tambah kuota dosen atau dosen bidang"] --> P_QUEUE_PLOT
+    S_DOSEN2_AVAIL -->|"Ya"| P_PLOT["Pilih Pembimbing 2; periksa P1 dan P2 sesuai pembagian bidang"]
+    P_PLOT --> P_PLOT_DEC{"Plotting sesuai?"}
+    P_PLOT_DEC -->|"Kembali"| P_QUEUE_PLOT
+    P_PLOT_DEC -->|"Perlu ganti P1"| P_FIX["Pilih dosen pengganti P1"]
+    P_FIX --> S_FIX_QUOTA{"Kuota dosen pengganti tersedia?"}
+    S_FIX_QUOTA -->|"Tidak"| P_PLOT
+    S_FIX_QUOTA -->|"Ya"| S_FIX["Simpan P1 baru; kuota P1 lama dilepas; plotting ditunda sampai P1 baru memberi ACC judul"] --> P_QUEUE_PLOT
+    P_PLOT_DEC -->|"Ya"| P_CONF_PLOT{"Yakin ACC plotting?"}
+    P_CONF_PLOT -->|"Tidak"| P_PLOT
+    P_CONF_PLOT -->|"Ya"| S_P2_OK{"P2 berbeda dari P1 dan kuotanya masih tersedia?"}
+    S_P2_OK -->|"Tidak"| S_P2_ERR["Tampilkan: P2 harus dosen lain yang kuotanya tersedia"] --> P_PLOT
+    S_P2_OK -->|"Ya"| S_PLOT_OK["P2 ditetapkan, kuota P2 dipesan; plotting P1 dan P2 di-ACC"] --> P_SK
+
+    %% ===== PRODI: TERBITKAN SK =====
+    P_MENU -->|"SK menunggu terbit"| P_SK["Periksa draf SK otomatis: nama, NIM, judul, P1, P2"]
+    P_SK --> P_SK_DEC{"Terbitkan SK sekarang?"}
+    P_SK_DEC -->|"Nanti"| P_DASH
+    P_SK_DEC -->|"Ya"| S_PDF["Terbitkan PDF SK simulasi versi 1; nomor unik; arsip"] --> P_DASH
+
+    %% ===== PRODI: PERUBAHAN JUDUL =====
+    P_MENU -->|"Perubahan judul"| P_QUEUE_CHANGE["Daftar usulan perubahan judul dari dosen"]
+    P_QUEUE_CHANGE --> P_QCHANGE_ACT{"Pilih usulan?"}
+    P_QCHANGE_ACT -->|"Kembali"| P_DASH
+    P_QCHANGE_ACT -->|"Buka"| P_CHANGE["Bandingkan judul lama dan baru, alasan, bidang, dan hasil Jaccard"]
+    P_CHANGE --> P_CHANGE_DEC{"Setujui perubahan?"}
+    P_CHANGE_DEC -->|"Kembali"| P_QUEUE_CHANGE
+    P_CHANGE_DEC -->|"Tidak"| P_CHANGE_NOTE["Tulis alasan penolakan"]
+    P_CHANGE_NOTE --> P_CONF_CREJ{"Yakin tolak usulan?"}
+    P_CONF_CREJ -->|"Tidak"| P_CHANGE
+    P_CONF_CREJ -->|"Ya"| S_CHANGE_REJ["Simpan penolakan; judul dan SK lama tetap berlaku"] --> P_QUEUE_CHANGE
+    P_CHANGE_DEC -->|"Ya"| P_CHANGE_CONF{"Yakin setujui perubahan?"}
+    P_CHANGE_CONF -->|"Tidak"| P_CHANGE
+    P_CHANGE_CONF -->|"Ya"| S_SK_EXISTS{"SK sudah terbit?"}
+    S_SK_EXISTS -->|"Ya"| S_SK_NEW["Simpan judul baru; terbitkan SK versi baru, nomor tetap, versi lama tersimpan"] --> P_QUEUE_CHANGE
+    S_SK_EXISTS -->|"Belum"| S_TITLE_UPDATE["Simpan judul baru; SK nanti memakai judul baru"] --> P_QUEUE_CHANGE
+
+    %% ===== PRODI: DATA BIDANG =====
+    P_MENU -->|"Bidang, dosen, kuota, ambang"| P_MASTER["Atur bidang, kuota bidang, dosen per bidang, kuota bimbingan dosen, ambang Jaccard, batas hari tidak aktif, dan periode pengajuan (nama, tanggal buka, tanggal tutup) untuk prodi sendiri"]
+    P_MASTER --> P_MASTER_CONF{"Simpan perubahan?"}
+    P_MASTER_CONF -->|"Tidak"| P_DASH
+    P_MASTER_CONF -->|"Ya"| S_PKUOTA_OK{"Kuota tidak kurang dari yang terpakai, dan ambang, batas hari, serta tanggal periode valid?"}
+    S_PKUOTA_OK -->|"Tidak"| S_PKUOTA_ERR["Tampilkan isian yang salah: kuota terlalu kecil atau tanggal periode tidak valid"] --> P_MASTER
+    S_PKUOTA_OK -->|"Ya"| S_SAVE_MASTER["Simpan data bidang, kuota, dan periode"] --> P_DASH
+
+    %% ===== PRODI: ARSIP JUDUL LAMA (input manual) =====
+    P_MENU -->|"Arsip judul lama"| P_ARCHIVE["Isi judul arsip: judul, tahun, bidang; prodi otomatis dari akun prodi"]
+    P_ARCHIVE --> P_ARCH_ACT{"Pilih tindakan"}
+    P_ARCH_ACT -->|"Selesai / batal"| P_DASH
+    P_ARCH_ACT -->|"Simpan"| S_ARCH_DUP{"Judul yang sama sudah tercatat di prodi ini?"}
+    S_ARCH_DUP -->|"Ya"| S_ARCH_DUP_MSG["Tampilkan: judul sudah ada di database"] --> P_ARCHIVE
+    S_ARCH_DUP -->|"Tidak"| S_SAVE_ARCH["Simpan sebagai arsip judul lama"] --> P_ARCHIVE
+    %% ===== PRODI: PENGAJUAN TIDAK AKTIF =====
+    P_MENU -->|"Pengajuan tidak aktif"| P_INACTIVE["Daftar pengajuan tanpa kemajuan melewati batas hari: bidang tanpa judul, judul belum di-ACC"]
+    P_INACTIVE --> P_INACT_ACT{"Pilih tindakan"}
+    P_INACT_ACT -->|"Kembali"| P_DASH
+    P_INACT_ACT -->|"Kirim pengingat"| S_REMIND["Kirim pengingat ke mahasiswa atau dosen terkait"] --> P_INACTIVE
+    P_INACT_ACT -->|"Lepas pengajuan"| P_RELEASE_CONF{"Yakin lepas pengajuan? Kuota bidang dan pembimbing dikembalikan"}
+    P_RELEASE_CONF -->|"Tidak"| P_INACTIVE
+    P_RELEASE_CONF -->|"Ya"| S_RELEASE["Status: dibatalkan prodi; kuota bidang, P1, P2 dilepas; riwayat tersimpan"] --> P_INACTIVE
+    P_MENU -->|"Ganti peran"| ROLE_PICK
+    P_MENU -->|"Keluar"| FINISH
+
+    %% ===== ADMIN (SUPER USER) =====
+    A_DASH --> A_MENU{"Pilih menu"}
+    A_MENU -->|"Kelola akun"| A_USERS["Lihat semua akun dalam kartu; cari dan saring per prodi, peran, status; lihat akun yang butuh bantuan kata sandi"]
+    A_USERS --> A_USERS_ACT{"Pilih tindakan"}
+    A_USERS_ACT -->|"Tambah akun"| A_USER_FORM["Isi nomor induk, nama, email, prodi, peran (boleh lebih dari satu), status aktif"]
+    A_USERS_ACT -->|"Ubah"| A_USER_FORM
+    A_USERS_ACT -->|"Nonaktifkan atau aktifkan"| A_USERS_CONF
+    A_USERS_ACT -->|"Reset kata sandi"| A_USERS_CONF
+    A_USER_FORM --> A_USERS_CONF{"Simpan perubahan?"}
+    A_USERS_CONF -->|"Tidak"| A_USERS
+    A_USERS_CONF -->|"Ya"| S_SAVE_USERS["Simpan akun; reset memberi kata sandi sementara yang wajib diganti saat login"] --> A_USERS
+    A_MENU -->|"Data prodi, bidang, kuota"| A_PRODI["Pilih prodi; tambah prodi baru bila belum ada"]
+    A_PRODI --> A_BIDANG_LIST["Lihat daftar bidang prodi itu: nama, kuota, terpakai, sisa"]
+    A_BIDANG_LIST --> A_BIDANG_ACT{"Pilih tindakan"}
+    A_BIDANG_ACT -->|"Kembali"| A_DASH
+    A_BIDANG_ACT -->|"Tambah bidang"| A_BIDANG_FORM["Isi nama bidang dan kuota; saran kuota = jumlah mahasiswa ÷ jumlah dosen"]
+    A_BIDANG_ACT -->|"Ubah nama atau kuota"| A_BIDANG_FORM
+    A_BIDANG_FORM --> A_FORM_ACT{"Simpan isian?"}
+    A_FORM_ACT -->|"Batal"| A_BIDANG_LIST
+    A_FORM_ACT -->|"Simpan"| S_BIDANG_VALID{"Nama belum dipakai di prodi ini dan kuota tidak kurang dari yang terpakai?"}
+    S_BIDANG_VALID -->|"Tidak"| S_BIDANG_ERR["Tampilkan kesalahan isian"] --> A_BIDANG_FORM
+    S_BIDANG_VALID -->|"Ya"| S_SAVE_BIDANG["Simpan bidang dan kuota"] --> A_BIDANG_LIST
+    A_BIDANG_ACT -->|"Hapus bidang"| S_BIDANG_USED{"Bidang sudah dipilih mahasiswa atau dipakai arsip?"}
+    S_BIDANG_USED -->|"Ya"| S_BIDANG_USED_MSG["Tidak bisa dihapus; ubah kuota menjadi sama dengan terpakai agar tertutup"] --> A_BIDANG_LIST
+    S_BIDANG_USED -->|"Tidak"| A_DEL_CONF{"Yakin hapus bidang?"}
+    A_DEL_CONF -->|"Tidak"| A_BIDANG_LIST
+    A_DEL_CONF -->|"Ya"| S_DEL_BIDANG["Hapus bidang"] --> A_BIDANG_LIST
+    A_MENU -->|"Dosen dan kuota bimbingan"| A_DOSEN_LIST["Pilih prodi; lihat dosen: bidang, kuota bimbingan, terpakai, sisa"]
+    A_DOSEN_LIST --> A_DOSEN_ACT{"Pilih tindakan"}
+    A_DOSEN_ACT -->|"Kembali"| A_DASH
+    A_DOSEN_ACT -->|"Atur dosen"| A_DOSEN_FORM["Pilih akun dosen; tetapkan satu atau lebih bidang dan kuota bimbingan"]
+    A_DOSEN_FORM --> A_DOSEN_FORM_ACT{"Simpan isian?"}
+    A_DOSEN_FORM_ACT -->|"Batal"| A_DOSEN_LIST
+    A_DOSEN_FORM_ACT -->|"Simpan"| S_DOSEN_VALID{"Akun berperan dosen, bidang milik prodi itu, kuota tidak kurang dari terpakai?"}
+    S_DOSEN_VALID -->|"Tidak"| S_DOSEN_ERR["Tampilkan kesalahan isian"] --> A_DOSEN_FORM
+    S_DOSEN_VALID -->|"Ya"| S_SAVE_DOSEN["Simpan bidang dan kuota bimbingan dosen"] --> A_DOSEN_LIST
+    A_MENU -->|"Impor data Excel"| A_IMP_TYPE{"Pilih jenis data"}
+    A_IMP_TYPE -->|"Kembali"| A_DASH
+    A_IMP_TYPE -->|"Prodi, bidang, kuota"| A_IMP_MENU{"Pilih tindakan impor"}
+    A_IMP_TYPE -->|"Arsip judul lama"| A_IMP_MENU
+    A_IMP_TYPE -->|"Dosen per bidang dan kuota"| A_IMP_MENU
+    A_IMP_TYPE -->|"Akun mahasiswa dan dosen"| A_IMP_MENU
+    A_IMP_MENU -->|"Kembali"| A_IMP_TYPE
+    A_IMP_MENU -->|"Unduh template"| S_TEMPLATE["Buat template Excel sesuai jenis data: kolom wajib, contoh baris, daftar pilihan prodi dan bidang"] --> A_IMP_MENU
+    A_IMP_MENU -->|"Unggah file"| A_IMP_FILE["Pilih file .xlsx yang sudah diisi"]
+    A_IMP_FILE --> S_IMP_FORMAT{"File .xlsx dan kolomnya sesuai template?"}
+    S_IMP_FORMAT -->|"Tidak"| S_IMP_FORMAT_ERR["Tampilkan: format atau kolom salah, gunakan template"] --> A_IMP_MENU
+    S_IMP_FORMAT -->|"Ya"| S_IMP_CHECK["Periksa tiap baris sesuai jenis data: kolom wajib, prodi dan bidang dikenal, tahun valid, kuota tidak kurang dari terpakai, nomor induk dan email unik, duplikat"]
+    S_IMP_CHECK --> A_IMP_PREVIEW["Pratinjau: baris valid, baris bermasalah beserta alasannya, duplikat"]
+    A_IMP_PREVIEW --> A_IMP_ACT{"Pilih tindakan"}
+    A_IMP_ACT -->|"Batal, tidak menyimpan"| A_IMP_MENU
+    A_IMP_ACT -->|"Perbaiki file lalu unggah ulang"| A_IMP_FILE
+    A_IMP_ACT -->|"Simpan baris valid"| S_IMP_ANY{"Ada baris valid?"}
+    S_IMP_ANY -->|"Tidak"| S_IMP_NONE["Tampilkan: tidak ada baris yang bisa disimpan"] --> A_IMP_PREVIEW
+    S_IMP_ANY -->|"Ya"| A_IMP_CONF{"Yakin simpan baris valid? Baris bermasalah dilewati"}
+    A_IMP_CONF -->|"Tidak"| A_IMP_PREVIEW
+    A_IMP_CONF -->|"Ya"| S_IMP_SAVE["Simpan semua baris valid sekaligus dalam satu transaksi; akun baru diberi kata sandi sementara; catat riwayat impor"]
+    S_IMP_SAVE --> A_IMP_RESULT["Tampilkan ringkasan: jumlah tersimpan dan dilewati"] --> A_DASH
+    A_MENU -->|"Pantau semua proses"| A_MONITOR["Lihat semua pengajuan, status, dan riwayat"] --> A_DASH
+    A_MENU -->|"Uji sebagai peran lain"| A_SWITCH["Pilih akun uji"] --> S_TEST["Buka sesi uji di jendela terpisah dengan penanda MODE UJI; sesi admin tetap aktif"] --> A_DASH
+    A_MENU -->|"Keluar"| FINISH
+
+    %% ===== DATA DAN ANTREAN ANTARPERAN (garis putus-putus) =====
+    DB_TITLES[("Database judul: prodi, bidang, status (arsip lama, sedang diproses, disetujui, ditolak, dibatalkan)")]
+    DB_TITLES -.->|"data pembanding prodi yang sama"| S_JACCARD
+    S_BIDANG_SAVE -.->|"masuk antrean plotting P1"| P_QUEUE_P1
+    S_P1_SAVE -.->|"notifikasi mahasiswa"| M_STATUS
+    S_P1_SAVE -.->|"notifikasi dosen"| D_LIST
+    S_SUBMIT -.->|"notifikasi P1"| D_QUEUE
+    S_REV_SAVE -.->|"notifikasi P1"| D_QUEUE
+    S_REV -.->|"notifikasi mahasiswa"| M_STATUS
+    S_TO_FINAL -.->|"masuk antrean ACC judul"| P_QUEUE_FINAL
+    S_TO_PLOT -.->|"masuk antrean plotting P2"| P_QUEUE_PLOT
+    S_TEST -.->|"sesi uji masuk sebagai akun terpilih"| ROLE
+    S_RESET -.->|"email atur ulang kata sandi"| CHANGE_PW
+    S_DOSEN_FULL -.->|"notifikasi mahasiswa: plotting P1 tertunda"| M_STATUS
+    S_DOSEN2_FULL -.->|"notifikasi mahasiswa: plotting P2 tertunda"| M_STATUS
+    S_SAVE_DOSEN -.->|"notifikasi prodi: plotting tertunda bisa dilanjutkan"| P_QUEUE_P1
+    S_REMIND -.->|"pengingat"| M_STATUS
+    S_RELEASE -.->|"notifikasi mahasiswa dan dosen"| M_STATUS
+    S_RELEASE -.->|"ubah status: dibatalkan"| DB_TITLES
+    DB_TITLES -.->|"data pembanding prodi yang sama"| S_CH_JACCARD
+    S_TITLE_UPDATE -.->|"perbarui judul"| DB_TITLES
+    S_TITLE_UPDATE -.->|"notifikasi mahasiswa dan dosen"| M_STATUS
+    DB_TITLES -.->|"data judul untuk cek duplikat"| S_IMP_CHECK
+    S_IMP_SAVE -.->|"catat arsip judul lama"| DB_TITLES
+    S_IMP_SAVE -.->|"notifikasi mahasiswa di daftar tunggu bila kuota bertambah"| M_STATUS
+    S_ALL_FULL -.->|"notifikasi prodi: ada mahasiswa belum dapat bidang"| P_MASTER
+    S_SAVE_MASTER -.->|"notifikasi mahasiswa di daftar tunggu bila kuota bertambah"| M_STATUS
+    S_SAVE_BIDANG -.->|"notifikasi mahasiswa di daftar tunggu bila kuota bertambah"| M_STATUS
+    S_FIX -.->|"notifikasi P1 lama; masuk antrean ACC P1 baru"| D_QUEUE
+    S_PLOT_OK -.->|"notifikasi mahasiswa, P1, P2"| M_STATUS
+    S_PREV -.->|"notifikasi mahasiswa dan dosen"| M_STATUS
+    S_REJECT -.->|"notifikasi mahasiswa dan dosen"| M_STATUS
+    S_APPROVE -.->|"notifikasi mahasiswa dan P1"| M_STATUS
+    S_APPROVE -.->|"masuk antrean plotting P2"| P_QUEUE_PLOT
+    S_PDF -.->|"notifikasi mahasiswa dan dosen"| M_STATUS
+    S_CHANGE -.->|"masuk antrean prodi"| P_QUEUE_CHANGE
+    S_CHANGE_REJ -.->|"notifikasi dosen"| D_DASH
+    S_SK_NEW -.->|"notifikasi mahasiswa dan dosen"| M_STATUS
+    S_SUBMIT -.->|"catat judul: sedang diproses"| DB_TITLES
+    S_REV_SAVE -.->|"perbarui judul"| DB_TITLES
+    S_APPROVE -.->|"ubah status: disetujui"| DB_TITLES
+    S_REJECT -.->|"ubah status: ditolak"| DB_TITLES
+    S_SK_NEW -.->|"perbarui judul"| DB_TITLES
+    S_SAVE_ARCH -.->|"catat judul: arsip lama"| DB_TITLES
+    DB_TITLES -.->|"data judul prodi ini untuk cek duplikat"| S_ARCH_DUP

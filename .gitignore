@@ -1,0 +1,16 @@
+# Repo publik: hanya prototipe dan flowchart. Dokumen asli dosen, hasil observasi, makalah, PPT, dan arsip lama tidak ikut.
+/*
+!/.gitignore
+!/README.md
+!/prototipe/
+!/flowchart-revisi-observasi.mmd
+!/flowchart-revisi-viewer.html
+!/tools/
+!/naskah-demo.md
+!/arsip-judul.xlsx
+!/template-*.xlsx
+!/screenshots/
+
+# Berkas antara buatan generator viewer
+/tools/viewer/_render.html
+/tools/viewer/_sumber.json

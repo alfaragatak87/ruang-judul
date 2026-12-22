@@ -1,0 +1,45 @@
+/* Tipografi HP (<= 600 px), dimuat paling akhir. Mengikuti ukuran umum aplikasi mobile:
+   teks isi 14 px (Material body 14-16, iOS 17), teks sekunder 12-13 px, judul layar 16-17 px, angka besar 20-26 px.
+   Kolom isian tetap 16 px (lihat components.css) agar iPhone tidak memperbesar layar saat mengetik. */
+@media (max-width: 600px) {
+  html, body { font-size: 14px; line-height: 1.5; }
+  .tb-title h1 { font-size: 16px; }
+  .greet { font-size: 14px; }
+  .hero h2, .hero-slim h2 { font-size: 17px; line-height: 1.25; } .hero-text { font-size: 13px; }
+  .eyebrow { font-size: 10.5px; } .eb-step { font-size: 10px; }
+  .card h3, .set-group h3 { font-size: 14px; }
+  .btn { font-size: 14px; } .btn.small { font-size: 13px; }
+  .note { font-size: 12.5px; padding: var(--s2) var(--s3); }
+  .stat span { font-size: 11px; } .stat b { font-size: 20px; } .stat small { font-size: 11px; }
+  .per-count b { font-size: 26px; } .per-count span, .per-dates, .per-note { font-size: 12px; }
+  .meter-top { font-size: 12.5px; } .meter-row small { font-size: 11.5px; }
+  .kv dt { font-size: 11.5px; } .kv dd { font-size: 13.5px; }
+  .feed li > div b, .person b { font-size: 13px; } .feed li > div span { font-size: 12.5px; } .feed li > div small, .person small { font-size: 11.5px; }
+  .list li span { font-size: 13px; } .list li small, .notifs small, .timeline small { font-size: 11px; }
+  .notifs li, .timeline p { font-size: 13px; }
+  .bc-top b { font-size: 14px; } .bc-desc { font-size: 12.5px; }
+  .tab { font-size: 10.5px; }
+  .tbl { font-size: 12.5px; }
+  .bubble p { font-size: 14px; } .cr-top b { font-size: 13.5px; } .cr-msg { font-size: 12.5px; }
+  .auth-head h1, .galat h1 { font-size: 20px; } .auth-head .sub, .galat-text { font-size: 13px; }
+  .login-form h1 { font-size: 24px; }
+  .q { font-size: 14px; }
+  /* Kartu angka 3 kolom tanpa ikon agar muat satu baris; pengingat kontak dibuat satu baris ringkas. */
+  .stats.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats.three .stat { padding: 12px; text-align: center; justify-content: center; }
+  .stats.three .stat-ic, .stats.three .stat small { display: none; }
+  .stats.three .stat-txt { align-items: center; } .stats.three .stat span { font-size: 10.5px; line-height: 1.25; }
+  .nudge { padding: var(--s2) var(--s3); gap: var(--s2); font-size: 12px; margin-bottom: var(--s3); } .nudge .btn { min-height: 40px; padding: 4px 12px; font-size: 12.5px; }
+  /* Semua kartu angka lebih kecil; ikon diperkecil. */
+  .stat { padding: 12px; gap: 10px; } .stat .stat-ic { width: 28px; height: 28px; border-radius: 8px; } .stat .stat-ic .ic { width: 16px; height: 16px; }
+  .stat b { font-size: 18px; } .stats { gap: 8px; }
+  /* Menu "Kelola data": kotak pintasan 2 kolom seperti aplikasi umum, bukan baris besar. */
+  .menu, .menu.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tile { flex-direction: column; justify-content: center; text-align: center; gap: 6px; padding: 12px; min-height: 0; font-size: 12.5px; line-height: 1.3; }
+  .tile .tile-ic { width: 34px; height: 34px; border-radius: 10px; } .tile .tile-ic .ic { width: 18px; height: 18px; }
+  /* Sapaan dosen/prodi/admin dibuat pendek. */
+  .hero-slim { grid-template-columns: 56px minmax(0, 1fr); padding: 12px; gap: 10px; }
+  .hero-slim .hero-art .ilus { width: 56px; } .hero-slim h2 { font-size: 16px; } .hero-slim .hero-text { font-size: 12.5px; margin-bottom: 10px; }
+  .hero-slim .btn { min-height: 40px; }
+  .card { padding: 14px; } .card-head { margin-bottom: 10px; }
+}

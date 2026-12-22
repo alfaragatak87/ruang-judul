@@ -1,0 +1,85 @@
+<!doctype html>
+<!-- Prototipe v3 Aplikasi Pendaftaran Judul Skripsi (simulasi). Buka di Chrome/Edge; tidak perlu internet. -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruang Judul</title>
+<link rel="icon" href="assets/ikon-192.png">
+<link rel="stylesheet" href="css/tokens.css?v=79">
+<link rel="stylesheet" href="css/layout.css?v=79">
+<link rel="stylesheet" href="css/components.css?v=79">
+<link rel="stylesheet" href="css/pages.css?v=79">
+<link rel="stylesheet" href="css/dash.css?v=79">
+<link rel="stylesheet" href="css/pesan.css?v=79">
+<link rel="stylesheet" href="css/kelola.css?v=79">
+<link rel="stylesheet" href="css/muat.css?v=79">
+<link rel="stylesheet" href="css/hp.css?v=79">
+</head>
+<body class="is-auth">
+<div id="boot" class="boot" role="status"><span class="logo" aria-hidden="true">RJ</span><span class="spin" aria-hidden="true"></span><p>Memuat Ruang Judul…</p></div>
+<a class="skip" href="#content">Lewati ke konten</a>
+<div class="shell">
+  <aside id="sidebar" class="sidebar" aria-label="Navigasi"></aside>
+  <div class="scrim" data-act="toggleNav" aria-hidden="true"></div>
+  <div class="main">
+    <div id="ujibar" class="ujibar" hidden>Mode uji · sesi admin tetap aktif di jendela lain</div>
+    <header id="topbar" class="topbar"></header>
+    <main id="content" class="content" tabindex="-1"><div id="screen" class="screen"></div></main>
+  </div>
+</div>
+<div id="modal" class="modal" hidden></div>
+<nav id="tabbar" class="tabbar" aria-label="Menu cepat"></nav>
+<div id="tip-pop" class="tip-pop" role="tooltip" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="assets/xlsx.full.min.js"></script>
+<script src="assets/jspdf.umd.min.js"></script>
+<!-- Aturan bisnis (tanpa tampilan, diuji di Node) -->
+<script src="js/core/base.js?v=79"></script>
+<script src="js/data/seed.js?v=79"></script>
+<script src="js/core/auth.js?v=79"></script>
+<script src="js/core/mhs.js?v=79"></script>
+<script src="js/core/dosen.js?v=79"></script>
+<script src="js/core/prodi.js?v=79"></script>
+<script src="js/core/master.js?v=79"></script>
+<script src="js/core/impor.js?v=79"></script>
+<script src="js/core/pesan.js?v=79"></script>
+<script src="js/core/teman.js?v=79"></script>
+<script src="js/core/temu.js?v=79"></script>
+<!-- Data statis -->
+<script src="js/data/arsip.js?v=79"></script>
+<script src="js/data/bantuan.js?v=79"></script>
+<!-- Tampilan: komponen bersama dulu, lalu layar per peran -->
+<script src="js/ui/common.js?v=79"></script>
+<script src="js/ui/saring.js?v=79"></script>
+<script src="js/ui/icons.js?v=79"></script>
+<script src="js/ui/ilustrasi.js?v=79"></script>
+<script src="js/ui/status.js?v=79"></script>
+<script src="js/ui/rayakan.js?v=79"></script>
+<script src="js/ui/nav.js?v=79"></script>
+<script src="js/ui/bantuan.js?v=79"></script>
+<script src="js/ui/surel.js?v=79"></script>
+<script src="js/ui/auth.js?v=79"></script>
+<script src="js/ui/mhs.js?v=79"></script>
+<script src="js/ui/dosen.js?v=79"></script>
+<script src="js/ui/prodi-alur.js?v=79"></script>
+<script src="js/ui/prodi-kelola.js?v=79"></script>
+<script src="js/ui/admin.js?v=79"></script>
+<script src="js/ui/akun.js?v=79"></script>
+<script src="js/ui/impor.js?v=79"></script>
+<script src="js/ui/dash.js?v=79"></script>
+<script src="js/ui/profil.js?v=79"></script>
+<script src="js/ui/pesan-teman.js?v=79"></script>
+<script src="js/ui/pesan-temu.js?v=79"></script>
+<script src="js/ui/pesan-daftar.js?v=79"></script>
+<script src="js/ui/pesan.js?v=79"></script>
+<script src="js/ui/pesan-aksi.js?v=79"></script>
+<script src="js/ui/statistik.js?v=79"></script>
+<script src="js/ui/galat.js?v=79"></script>
+<!-- Kerangka aplikasi (paling akhir) -->
+<script src="js/app.js?v=79"></script>
+<script src="js/ui/muat.js?v=79"></script>
+<script src="js/ui/pesan-live.js?v=79"></script>
+<script src="js/ui/notif-perangkat.js?v=79"></script>
+</body>
+</html>

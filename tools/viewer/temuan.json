@@ -1,0 +1,391 @@
+{
+ "_catatan": "Catatan revisi di panel kanan viewer. n = [id kotak, halaman]; label diambil otomatis dari .mmd.",
+ "temuan": [
+  {
+   "lv": "Baik",
+   "t": "Empat peran",
+   "d": "Mahasiswa, Dosen Pembimbing, Prodi, dan Admin (super user: kelola akun, data prodi/bidang/kuota, dosen dan kuota bimbingan, impor Excel, pantau semua proses, uji sebagai peran lain). Satu akun bisa punya lebih dari satu peran.",
+   "n": [
+    [
+     "ROLE",
+     "login"
+    ],
+    [
+     "A_MENU",
+     "login"
+    ]
+   ]
+  },
+  {
+   "lv": "Observasi",
+   "t": "Mahasiswa pilih bidang, prodi tetapkan pembimbing",
+   "d": "Mahasiswa hanya memilih bidang (bidang penuh tidak bisa dipilih; kuota dipesan). Prodi menetapkan P1 dari dosen bidang itu. Mahasiswa tidak memilih/menginput pembimbing.",
+   "n": [
+    [
+     "M_BIDANG",
+     "bidang"
+    ],
+    [
+     "S_BIDANG",
+     "bidang"
+    ],
+    [
+     "P_P1",
+     "p1"
+    ],
+    [
+     "S_P1_SAVE",
+     "p1"
+    ]
+   ]
+  },
+  {
+   "lv": "Observasi",
+   "t": "Diskusi dengan P1, lalu P1 ACC judul",
+   "d": "Judul baru bisa diajukan setelah P1 ditetapkan. P1 memberi ACC atau minta revisi, jadi prodi tidak menyaring judul yang belum dibahas dengan dosen.",
+   "n": [
+    [
+     "S_CAN_SUBMIT",
+     "ajukan"
+    ],
+    [
+     "D_REVIEW",
+     "dosen"
+    ],
+    [
+     "S_P1_ACC",
+     "dosen"
+    ]
+   ]
+  },
+  {
+   "lv": "Observasi",
+   "t": "Prodi ACC judul, baru tetapkan P2",
+   "d": "Sesuai observasi poin 3, 4, 9: setelah P1 ACC, prodi cek judul sesuai scope (ACC, revisi, tolak). Setelah judul disetujui, prodi menetapkan P2 dan ACC plotting P1 & P2 (P1 bisa diganti bila keliru). P2 tidak ikut ACC judul. Revisi dari prodi kembali ke ACC P1.",
+   "n": [
+    [
+     "P_FINAL",
+     "final"
+    ],
+    [
+     "S_APPROVE",
+     "final"
+    ],
+    [
+     "P_PLOT",
+     "plot"
+    ],
+    [
+     "S_PLOT_OK",
+     "plot"
+    ]
+   ]
+  },
+  {
+   "lv": "Observasi",
+   "t": "SK tidak langsung terbit",
+   "d": "Setelah ACC judul statusnya \"Judul disetujui\", belum SK. SK PDF simulasi diterbitkan prodi setelah plotting P1 & P2 di-ACC.",
+   "n": [
+    [
+     "S_PLOT_OK",
+     "plot"
+    ],
+    [
+     "P_SK",
+     "plot"
+    ],
+    [
+     "S_PDF",
+     "plot"
+    ]
+   ]
+  },
+  {
+   "lv": "Observasi",
+   "t": "Perubahan judul dari dosen",
+   "d": "Mahasiswa tidak bisa mengubah judul sendiri. Dosen mengusulkan (tetap satu bidang), prodi menyetujui, SK versi baru dengan nomor tetap.",
+   "n": [
+    [
+     "D_CHANGE",
+     "ubah"
+    ],
+    [
+     "P_CHANGE",
+     "ubah"
+    ],
+    [
+     "S_SK_NEW",
+     "ubah"
+    ]
+   ]
+  },
+  {
+   "lv": "Baik",
+   "t": "Perbaikan dari flowchart lama",
+   "d": "Login tanpa pilih peran; garis putus-putus khusus notifikasi/antrean; setiap layar antrean punya Kembali; draf punya Simpan/Batal; tidak ada pelaku yang lompat ke layar peran lain; notifikasi di setiap keputusan.",
+   "n": [
+    [
+     "AUTH",
+     "login"
+    ],
+    [
+     "M_ACT",
+     "ajukan"
+    ],
+    [
+     "D_QUEUE_ACT",
+     "dosen"
+    ],
+    [
+     "P_QPLOT_ACT",
+     "plot"
+    ]
+   ]
+  },
+  {
+   "lv": "Baik",
+   "t": "Database judul lengkap",
+   "d": "Judul dicatat saat dikirim (sedang diproses), diperbarui saat revisi, berubah status saat disetujui/ditolak/diubah. Prodi bisa input arsip judul lama secara manual (cek duplikat di prodi itu). Jaccard hanya membandingkan dengan judul di prodi mahasiswa sendiri (keputusan 20 Des).",
+   "n": [
+    [
+     "DB_TITLES",
+     "ajukan"
+    ],
+    [
+     "S_SUBMIT",
+     "ajukan"
+    ],
+    [
+     "P_ARCHIVE",
+     "master"
+    ],
+    [
+     "S_JACCARD",
+     "ajukan"
+    ]
+   ]
+  },
+  {
+   "lv": "Baik",
+   "t": "Kuota bidang penuh",
+   "d": "Bidang penuh tidak bisa dipilih. Bila kuota habis tepat saat konfirmasi, muncul pesan lalu daftar dicek ulang. Bila semua bidang penuh, mahasiswa masuk daftar tunggu dan prodi diberi notifikasi; saat kuota ditambah (prodi atau admin), mahasiswa di daftar tunggu diberi notifikasi.",
+   "n": [
+    [
+     "S_ANY_QUOTA",
+     "bidang"
+    ],
+    [
+     "S_ALL_FULL",
+     "bidang"
+    ],
+    [
+     "S_BIDANG_FULL",
+     "bidang"
+    ],
+    [
+     "S_SAVE_MASTER",
+     "master"
+    ]
+   ]
+  },
+  {
+   "lv": "Baik",
+   "t": "Admin atur prodi, bidang, kuota",
+   "d": "Admin (super user) bisa menambah prodi, menambah/mengubah/menghapus bidang per prodi, dan mengatur kuota secara manual. Kuota tidak boleh lebih kecil dari yang sudah terpakai. Bidang yang sudah dipakai tidak bisa dihapus, cukup ditutup dengan kuota = terpakai. Prodi tetap bisa mengatur bidang dan kuota prodinya sendiri.",
+   "n": [
+    [
+     "A_PRODI",
+     "admbidang"
+    ],
+    [
+     "A_BIDANG_FORM",
+     "admbidang"
+    ],
+    [
+     "S_BIDANG_VALID",
+     "admbidang"
+    ],
+    [
+     "S_BIDANG_USED",
+     "admbidang"
+    ]
+   ]
+  },
+  {
+   "lv": "Baik",
+   "t": "Admin impor data lewat Excel",
+   "d": "Admin memilih jenis data (prodi-bidang-kuota atau arsip judul lama), mengunduh template dari aplikasi, mengisi, lalu mengunggah .xlsx. Sistem cek format, lalu cek tiap baris dan menampilkan pratinjau. Admin bisa batal, unggah ulang, atau simpan baris valid saja (baris bermasalah dilewati) dalam satu transaksi.",
+   "n": [
+    [
+     "A_IMP_TYPE",
+     "admimpor"
+    ],
+    [
+     "S_TEMPLATE",
+     "admimpor"
+    ],
+    [
+     "S_IMP_CHECK",
+     "admimpor"
+    ],
+    [
+     "A_IMP_PREVIEW",
+     "admimpor"
+    ],
+    [
+     "S_IMP_SAVE",
+     "admimpor"
+    ]
+   ]
+  },
+  {
+   "lv": "Baik",
+   "t": "Perbaikan 20 Des: kuota tidak tertahan",
+   "d": "Prodi punya menu Pengajuan tidak aktif untuk mengirim pengingat atau melepas pengajuan (kuota bidang, P1, P2 kembali; status dibatalkan). Sejak revisi 21 Des, ini satu-satunya cara melepas bidang yang sudah dipilih.",
+   "n": [
+    [
+     "P_INACTIVE",
+     "inactive"
+    ],
+    [
+     "S_RELEASE",
+     "inactive"
+    ]
+   ]
+  },
+  {
+   "lv": "Baik",
+   "t": "Perbaikan 20 Des: dosen penuh dan aturan pembimbing",
+   "d": "Sebelum plotting P1/P2 sistem cek ada dosen bidang yang kuotanya tersedia; bila tidak, prodi diberi tahu dan mahasiswa mendapat notifikasi tertunda. P2 wajib berbeda dari P1. Bila P1 diganti, P1 baru harus ACC judul dulu sebelum plotting dilanjutkan. Admin mengatur dosen per bidang dan kuota bimbingan.",
+   "n": [
+    [
+     "S_DOSEN_AVAIL",
+     "p1"
+    ],
+    [
+     "S_DOSEN2_AVAIL",
+     "plot"
+    ],
+    [
+     "S_P2_OK",
+     "plot"
+    ],
+    [
+     "S_FIX",
+     "plot"
+    ],
+    [
+     "S_ALREADY_APP",
+     "dosen"
+    ],
+    [
+     "A_DOSEN_FORM",
+     "admdosen"
+    ]
+   ]
+  },
+  {
+   "lv": "Baik",
+   "t": "Perbaikan 20 Des: perubahan judul, akun, login",
+   "d": "Perubahan judul bisa diusulkan sejak judul disetujui, dicek Jaccard; bila SK belum terbit cukup judul diperbarui. Satu akun bisa punya beberapa peran (pilih peran saat masuk, ganti peran dari menu). Lupa kata sandi lewat email, kunci 15 menit setelah 5 kali gagal, wajib ganti kata sandi saat login pertama. Admin bisa impor akun dan dosen lewat Excel. Sesi uji Admin dibuka di jendela terpisah.",
+   "n": [
+    [
+     "D_CH_ACT",
+     "ubah"
+    ],
+    [
+     "S_SK_EXISTS",
+     "ubah"
+    ],
+    [
+     "S_MULTI",
+     "login"
+    ],
+    [
+     "LOGIN_ACT",
+     "login"
+    ],
+    [
+     "S_FAIL_COUNT",
+     "login"
+    ],
+    [
+     "S_TEST",
+     "login"
+    ]
+   ]
+  },
+  {
+   "lv": "Baik",
+   "t": "Revisi 21 Des: bidang tidak bisa dibatalkan",
+   "d": "Menu Batalkan bidang dihapus. Mahasiswa membaca deskripsi tiap bidang dan wajib mencentang pernyataan yakin sebelum memilih. Bila ada alasan khusus, prodi melepas lewat Pengajuan tidak aktif.",
+   "n": [
+    [
+     "M_BIDANG",
+     "bidang"
+    ],
+    [
+     "M_BIDANG_CONF",
+     "bidang"
+    ],
+    [
+     "P_INACTIVE",
+     "inactive"
+    ]
+   ]
+  },
+  {
+   "lv": "Baik",
+   "t": "Revisi 21 Des: periode pengajuan",
+   "d": "Prodi mengatur nama periode, tanggal buka, dan tanggal tutup. Di luar periode mahasiswa tidak bisa memilih bidang atau mengirim judul baru; revisi dan proses yang sudah berjalan tetap lanjut.",
+   "n": [
+    [
+     "S_PERIODE",
+     "bidang"
+    ],
+    [
+     "S_PERIODE_JUDUL",
+     "ajukan"
+    ],
+    [
+     "P_MASTER",
+     "master"
+    ]
+   ]
+  },
+  {
+   "lv": "Baik",
+   "t": "Revisi 21 Des: ACC P1 tidak asal setuju",
+   "d": "Sebelum menyetujui, P1 wajib mencentang checklist pemeriksaan dan menulis catatan untuk mahasiswa. Lama respons dosen dicatat dan prodi melihat rekapnya di dashboard.",
+   "n": [
+    [
+     "D_ACC_FORM",
+     "dosen"
+    ],
+    [
+     "S_P1_ACC",
+     "dosen"
+    ],
+    [
+     "P_DASH",
+     "login"
+    ]
+   ]
+  },
+  {
+   "lv": "Rendah",
+   "t": "Dihapus dari rancangan UTS",
+   "d": "Syarat 120 SKS, impor Word (impor Excel kembali dipakai lewat Admin dengan template), mahasiswa memilih pembimbing, Admin usulkan 1 pembimbing, draf SK oleh Admin, koreksi SK oleh Admin. Jaccard tetap (opsional, peringatan saja; ambang diatur prodi).",
+   "n": [
+    [
+     "S_JACCARD",
+     "ajukan"
+    ],
+    [
+     "P_MASTER",
+     "master"
+    ]
+   ]
+  }
+ ]
+}
