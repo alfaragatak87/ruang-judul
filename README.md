@@ -14,6 +14,7 @@ Prototipe aplikasi pendaftaran judul skripsi untuk empat peran: mahasiswa, dosen
 ![Tanpa framework](https://img.shields.io/badge/framework-tidak%20ada-058d97?style=flat-square)
 ![Tes core](https://img.shields.io/badge/tes%20core-56%20lulus-2E9E77?style=flat-square)
 ![Cakupan flowchart](https://img.shields.io/badge/cakupan%20flowchart-195%2F195-2E9E77?style=flat-square)
+![Lisensi MIT](https://img.shields.io/badge/lisensi-MIT-058d97?style=flat-square)
 
 <img src="screenshots/mahasiswa.png" alt="Dashboard mahasiswa: kartu status dengan 7 tahap pengajuan" width="900">
 
@@ -145,7 +146,11 @@ Uji antarmuka otomatis berjalan di browser: buka `http://127.0.0.1:3918/prototip
 
 Panduan untuk developer: [`prototipe/docs/arsitektur.md`](prototipe/docs/arsitektur.md).
 
-## Lisensi pihak ketiga
+## Lisensi
+
+Kode proyek ini memakai [lisensi MIT](LICENSE): bebas dipakai, diubah, dan dibagikan selama pemberitahuan hak cipta tetap disertakan.
+
+### Pustaka pihak ketiga
 
 [SheetJS](https://sheetjs.com) (Apache-2.0), [jsPDF](https://github.com/parallax/jsPDF) (MIT), [Mermaid](https://mermaid.js.org) (MIT),
 Plus Jakarta Sans dan Bricolage Grotesque (SIL OFL). Teks lisensinya ada di `prototipe/assets/` dan `tools/viewer/vendor/`.
